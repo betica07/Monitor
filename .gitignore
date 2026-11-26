@@ -1,0 +1,34 @@
+# MetaTrader build outputs
+*.ex5
+*.ex4
+*.log
+
+# Release binaries explicitly kept under versioned delivery folders.
+!compiled/
+!compiled/MT4/
+!compiled/MT4/*.ex4
+!compiled/MT5/
+!compiled/MT5/*.ex5
+
+# Current release binaries stay beside their matching source files.
+!CopyMonitor_Master_MT4_v1_03_MULTI.ex4
+!CopyMonitor_Slave_MT4_v1_10_MULTI.ex4
+!CopyMonitor_Master_MT5_v1_17_MULTI.ex5
+!CopyMonitor_Slave_MT5_v1_37_MULTI.ex5
+
+# Local/editor state
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+Thumbs.db
+Desktop.ini
+
+# Codebase Memory local data
+.codebase-memory/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
