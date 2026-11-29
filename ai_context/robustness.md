@@ -79,6 +79,31 @@ Además, lo que se perdió por cola llena ya no desaparece sin más. `AlertOnce`
 descarte los borraba para siempre: `TGDROP` es un `PersistAlert` que cuenta
 cuántos avisos no llegaron y se resuelve cuando la cola vuelve a vaciarse.
 
+## Horario de Telegram: pausa, no fallo
+
+`InpTelegramScheduleStartPcLocalTime` e `InpTelegramScheduleEndPcLocalTime`
+retienen los envíos de Telegram fuera de una franja horaria del PC. Hasta el
+Slave MT5 v1.39 y el MT4 v1.14 esa pausa sólo frenaba el envío. Los
+recordatorios de `PersistAlert` se seguían encolando, la cola se llenaba en
+minutos y cada descarte salía por push, más un `CRÍTICO` de `TGDROP` que
+también se duplicaba por push. El 29/11/2026, con el horario cerrado a las
+23:00, el Slave FTMO mandó dos notificaciones push cada 30 s por cinco avisos
+de enlace ambiguo abiertos. La hora de silencio producía más ruido que no
+tener horario.
+
+Desde el Slave MT5 v1.40 y el MT4 v1.15, fuera de horario:
+
+- el primer aviso de cada problema, los `RESUELTO`, `AlertOnce` y
+  `AlertOnChange` se siguen encolando igual;
+- los recordatorios de un `PersistAlert` ya emitido no se encolan, y vuelven a
+  salir cuando abre el horario si el problema sigue abierto;
+- un descarte por cola llena no se avisa por push;
+- `TGDROP` no se evalúa. Los descartes se siguen contando y, al abrir el
+  horario, se avisa una sola vez con el total.
+
+Un `CRÍTICO` real (snapshot perdido, corrección fallida…) sigue duplicándose
+por push como antes: la pausa no debe esconder lo urgente.
+
 ## La detección precede a la espera de red
 
 Hasta la v1.24 `Tg()` publicaba en línea cuando la cola estaba vacía, y cada

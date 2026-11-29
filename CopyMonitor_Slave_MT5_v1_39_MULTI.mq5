@@ -676,7 +676,7 @@ bool LoadOwners(Owner &o[])
       // operacion, y una copia creada con el nunca se reconoceria como propia.
       if(StringLen(x.comment)>CM_COMMENT_MAX_LEN)
       {
-         PrintFormat("[CM SLAVE("[CpSingleSlaveComment supera %d caracteres.",
+         PrintFormat("[CM SLAVE] InpSingleSlaveComment supera %d caracteres.",
                      CM_COMMENT_MAX_LEN);
          return false;
       }
@@ -2612,7 +2612,7 @@ bool SymbolAcceptsNewOrders(const string symbol,const int type,string &reason)
 // de persistencia. Se detecta antes de enviar nada y se informa como BLOQUEADO.
 bool PendingPriceAcceptable(const string symbol,const int type,const double price,
                             const double sl,const double tp,const double stoplimit,
-            Symb            string &reason)
+                            string &reason)
 {
    reason="";
 

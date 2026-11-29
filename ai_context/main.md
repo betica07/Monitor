@@ -30,7 +30,8 @@ Antes de tocar un área, buscar el tema en esta carpeta y leer la nota relevante
 - [automatic_corrections.md](automatic_corrections.md): alcance autorizado,
   persistencia, revalidación y mensajes de resolución de los arreglos.
 - [robustness.md](robustness.md): publicación atómica, lectura reintentada,
-  validación de configuración, cola de avisos, estado persistente y
+  validación de configuración, cola de avisos, horario de Telegram sin
+  recordatorios acumulados ni push por descartes, estado persistente y
   revalidación inmediatamente anterior a corregir.
 - [terminal_watchdog.md](terminal_watchdog.md): vigilancia de conexión del
   terminal MT4, confirmación de la caída, recordatorios y límite del vigilante.

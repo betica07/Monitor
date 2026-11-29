@@ -152,6 +152,21 @@ Para un Slave MT4 este auxiliar revisa por defecto los últimos siete días,
 incluido el actual, para abarcar aperturas y activaciones separadas por varios
 días. Las fechas explícitas con `--date` sustituyen ese rango.
 
+## Qué auxiliar usar según el Slave
+
+- Slave MT5: `copiix_log_matches_mt5_reconciled.py`. Revisa 7 días y conserva
+  los enlaces del índice anterior mientras la posición siga abierta en el
+  Master.
+- Slave MT4: `copiix_log_matches_v1_37_fixed.py`.
+
+`copiix_log_matches_v1_37_fixed.py` con un Slave MT5 sólo revisa hoy y ayer y
+no conserva enlaces. Publica un índice válido pero vacío en cuanto las
+posiciones abiertas tienen más de un día, y las gemelas vuelven a avisarse como
+enlace ambiguo (`POSAMB`). Caso real (29/11/2026, Slave FTMO 511434961, canal
+`MASTER_280`): 0 parejas con `v1_37_fixed`, 7 con el reconciliado, incluidas
+las 5 posiciones USDJPY que se avisaban. Ante un `POSAMB` con el índice
+publicado y sin parejas, comprobar primero `InpCopiixHelperScript`.
+
 ## Pendientes activadas con Master y Slave MT5
 
 `tools/copiix_log_matches_mt5_reconciled.py` admite el signo que Copiix puede

@@ -1,7 +1,9 @@
 # Port MT4 de Master y Slave
 
-La versión vigente del Slave MT4 es `CopyMonitor_Slave_MT4_v1_14_MULTI.mq4`,
-que añade la propiedad por lote ([lot_ownership.md](lot_ownership.md)). Lo que
+La versión vigente del Slave MT4 es `CopyMonitor_Slave_MT4_v1_15_MULTI.mq4`.
+La v1.14 añadió la propiedad por lote ([lot_ownership.md](lot_ownership.md)) y
+la v1.15 respeta el horario de Telegram sin acumular recordatorios
+([robustness.md](robustness.md)). Lo que
 sigue describe el port original.
 
 `CopyMonitor_Master_MT4_v1_03_MULTI.mq4` y `CopyMonitor_Slave_MT4_v1_10_MULTI.mq4`
