@@ -22,6 +22,7 @@ Antes de tocar un área, buscar el tema en esta carpeta y leer la nota relevante
   Slave lanza el auxiliar y el índice enlaza con autoridad operativa. Incluye
   el enlace de pendientes activadas en MT4 y MT5 y la conservación de enlaces
   activos en el auxiliar reconciliado.
+- [copiix_position_ownership.md](copiix_position_ownership.md): atribución de posiciones Copiix por ticket en el Slave MT5.
 - [telegram_messages.md](telegram_messages.md): formato humano unificado,
   identificadores de cuenta, datos operativos, alerta de recuentos y avisos de
   creación desactivada.
