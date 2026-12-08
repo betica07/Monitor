@@ -9,7 +9,8 @@ indistinguible de uno recién detectado. `PORTAFOLIO ALIAS` viene de
 `ID SLAVE` y `BROKER SLAVE` de `ACCOUNT_LOGIN` y `ACCOUNT_COMPANY` del
 terminal Slave. `InpPortfolioAlias` es obligatorio: el EA no arranca sin él.
 `InpSlaveID`, canal, owner, nick y perfil son datos internos y no se muestran
-en Telegram.
+en Telegram. Desde el Slave MT5 v1.42, el modo de atribución por Copiix añade
+`CANAL MASTER` al encabezado y usa el formato anterior por operación.
 
 Los avisos por operación contienen uno o más bloques `PROBLEMA` después de los
 IDs y terminan con `ACCIÓN`.

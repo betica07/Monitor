@@ -24,7 +24,7 @@ Antes de tocar un área, buscar el tema en esta carpeta y leer la nota relevante
   activos en el auxiliar reconciliado.
 - [copiix_position_ownership.md](copiix_position_ownership.md): atribución de posiciones Copiix por ticket en el Slave MT5.
 - [telegram_messages.md](telegram_messages.md): formato humano unificado,
-  identificadores de cuenta, datos operativos, alerta de recuentos y avisos de
+  identificadores de cuenta y canal Copiix, datos operativos, alerta de recuentos y avisos de
   creación desactivada.
 - [alert_lifecycle.md](alert_lifecycle.md): una clave por problema, quién envía
   el `RESUELTO` y cómo se cierran los avisos de un ticket que ya no existe.

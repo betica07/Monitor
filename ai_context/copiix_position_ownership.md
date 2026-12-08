@@ -28,7 +28,8 @@ El panel muestra por canal posiciones Master, parejas verificadas,
 posiciones Master sin verificar y discrepancias. Una posición sin verificar
 puede ser una copia aún sin enlace o una copia ausente. El monitor compara
 volumen, entrada, SL y TP de las parejas verificadas con las tolerancias
-existentes. Los avisos agrupan las discrepancias por canal. Las correcciones
+existentes. Desde la v1.42, las discrepancias se avisan por operación con el
+canal Master y los valores comparados. Las correcciones
 automáticas están deshabilitadas en este modo. Las pendientes aún activas
 se muestran como total Slave sin atribuir. El contrato de snapshots Master
 y el formato de índice Copiix se conservan.
