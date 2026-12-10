@@ -28,6 +28,7 @@ Antes de tocar un área, buscar el tema en esta carpeta y leer la nota relevante
   creación desactivada.
 - [alert_lifecycle.md](alert_lifecycle.md): una clave por problema, quién envía
   el `RESUELTO` y cómo se cierran los avisos de un ticket que ya no existe.
+- [posextra_diagnostic_mt4.md](posextra_diagnostic_mt4.md): diagnóstico automático de posición extra e historial de cierres en MT4.
 - [automatic_corrections.md](automatic_corrections.md): alcance autorizado,
   persistencia, revalidación y mensajes de resolución de los arreglos.
 - [robustness.md](robustness.md): publicación atómica, lectura reintentada,
