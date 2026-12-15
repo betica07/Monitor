@@ -1,8 +1,8 @@
 # Atribución de posiciones Copiix en el Slave MT5
 
-Desde el Slave MT5 v1.41, `InpCopiixPositionOwnership=true` activa un
-modo de monitorización en solo lectura para varios canales con comentarios
-compartidos. El modo predeterminado sigue usando el comentario.
+Desde el Slave MT5 v1.41, `InpCopiixPositionOwnership=true` permite vigilar
+varios canales con comentarios compartidos. El modo predeterminado sigue
+usando el comentario.
 
 ## Configuración
 
@@ -29,7 +29,25 @@ posiciones Master sin verificar y discrepancias. Una posición sin verificar
 puede ser una copia aún sin enlace o una copia ausente. El monitor compara
 volumen, entrada, SL y TP de las parejas verificadas con las tolerancias
 existentes. Desde la v1.42, las discrepancias se avisan por operación con el
-canal Master y los valores comparados. Las correcciones
-automáticas están deshabilitadas en este modo. Las pendientes aún activas
-se muestran como total Slave sin atribuir. El contrato de snapshots Master
-y el formato de índice Copiix se conservan.
+canal Master y los valores comparados. Las pendientes aún activas se muestran
+como total Slave sin atribuir. El contrato de snapshots Master y el formato
+de índice Copiix se conservan.
+
+## Corrección de SL y TP desde la v1.43
+
+Activar `InpAutoFixPositionSLTP` e `InpCopiixLinkAuthority` para corregir
+únicamente los niveles habilitados que estén fuera de tolerancia. Se aplica
+`InpAutoFixPersistSeconds`. Si se interrumpe la observación de la pareja,
+la confirmación vuelve a empezar al recuperarla.
+
+Antes de cada modificación, el Slave vuelve a leer los snapshots y los
+índices de todos los canales configurados. Exige snapshots recientes y
+confiables de las cuentas y sesiones esperadas, y un enlace único en ambos
+sentidos con los mismos tickets. Comprueba de nuevo los valores de la
+posición Master y la copia activa, los filtros, el símbolo, el sentido,
+el volumen y la tolerancia de entrada. Rigen los permisos de trading, la
+sesión de mercado, las distancias del bróker, el límite de acciones por
+hora y la comprobación del resultado.
+
+La corrección se limita a SL y TP de posiciones activas. La gestión
+automática de órdenes pendientes sigue deshabilitada en este modo.
