@@ -51,3 +51,18 @@ hora y la comprobación del resultado.
 
 La corrección se limita a SL y TP de posiciones activas. La gestión
 automática de órdenes pendientes sigue deshabilitada en este modo.
+
+## Conciliación uno a uno de pendientes
+
+El auxiliar alternativo `tools/copiix_log_matches_universal_reconciled.py`
+mantiene el formato de los índices y la línea de comandos. Para pendientes,
+compara confirmaciones de los Journals con el mismo símbolo, sentido, tipo y
+precio de entrada. Busca las confirmaciones Master hasta 100 ms antes o
+después del envío Copiix. Conserva los enlaces ya publicados y, entre los
+candidatos libres, acepta únicamente los pares presentes en todas las
+asignaciones uno a uno de tamaño máximo. Si el bróker usa otro nombre de
+símbolo o cambia el precio de entrada, este criterio puede dejar un ticket
+sin verificar.
+
+Se entrega con nombre propio para permitir la comprobación mediante
+`--pending-links --dry-run` sin cambiar el auxiliar que lanza el EA.
